@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "AI Writing Pro",
+    "description": "Unlimited AI-powered writing with templates and grammar support.",
+    "price": "$29",
+    "period": "monthly",
+    "tag": "Best Seller",
+    "tagType": "best seller",
+    "features": ["Unlimited AI generations", "50+ writing templates", "Grammar checker"],
+    "icon": "📝"
+  },
+  {
+    "id": 2,
+    "name": "Design Templates Pack",
+    "description": "Massive collection of design templates with commercial rights.",
+    "price": "$49",
+    "period": "one-time",
+    "tag": "Popular",
+    "tagType": "popular",
+    "features": ["2000+ templates", "Monthly updates", "Commercial license"],
+    "icon": "🎨"
+  },
+  {
+    "id": 3,
+    "name": "Premium Stock Assets",
+    "description": "Access millions of stock assets for commercial use.",
+    "price": "$19",
+    "period": "monthly",
+    "tag": "New",
+    "tagType": "new",
+    "features": ["10M+ assets", "Commercial use", "No attribution"],
+    "icon": "📷"
+  },
+  {
+    "id": 4,
+    "name": "Automation Toolkit",
+    "description": "Automate workflows with powerful integrations and APIs.",
+    "price": "$79",
+    "period": "monthly",
+    "tag": "Popular",
+    "tagType": "popular",
+    "features": ["50+ automations", "API access", "Custom workflows"],
+    "icon": "⚙️"
+  },
+  {
+    "id": 5,
+    "name": "Resume Builder Pro",
+    "description": "Create optimized resumes with ATS-friendly templates.",
+    "price": "$15",
+    "period": "one-time",
+    "tag": "New",
+    "tagType": "new",
+    "features": ["100+ templates", "ATS optimization", "Export to PDF"],
+    "icon": "📄"
+  },
+  {
+    "id": 6,
+    "name": "Social Media Content Kit",
+    "description": "Content assets with scheduling and analytics tools.",
+    "price": "$39",
+    "period": "monthly",
+    "tag": "Best Seller",
+    "tagType": "best seller",
+    "features": ["5000+ assets", "Scheduler included", "Analytics dashboard"],
+    "icon": "📱"
+  },
+  {
+    "id": 7,
+    "name": "Video Editing Suite",
+    "description": "Professional-grade video editing tools with effects library.",
+    "price": "$99",
+    "period": "yearly",
+    "tag": "Popular",
+    "tagType": "popular",
+    "features": ["Advanced timeline editing", "1000+ effects", "Export in 4K"],
+    "icon": "🎬"
+  },
+  {
+    "id": 8,
+    "name": "E-Learning Course Hub",
+    "description": "Access curated courses with certification options.",
+    "price": "$59",
+    "period": "monthly",
+    "tag": "New",
+    "tagType": "new",
+    "features": ["500+ courses", "Expert instructors", "Certificates included"],
+    "icon": "📚"
+  }
+]
