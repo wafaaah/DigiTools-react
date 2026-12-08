@@ -1,36 +1,76 @@
-# React + Vite
+# DigiTools
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+DigiTools is a responsive storefront for discovering digital products for creative work, productivity, learning, and more. It features a warm brown-and-nude visual identity, an illustrated editorial homepage, and a simple demo shopping flow.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse eight digital products, search by name or description, filter by category, and sort the collection.
+- Add and remove products in a session-based cart; review an order summary and a demo bill.
+- Sign in with one of ten sample accounts to unlock cart and purchase actions.
+- Switch between light and dark themes and between English and Bangla. Preferences are saved in the browser.
+- Responsive layouts, a custom logo, gradient accents, and toast notifications.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# DigiTools-react" 
-
-# 🚀 DigiTools – Premium Digital Tools Marketplace
-
-## 📖 Description
-DigiTools is a modern and responsive React application where users can browse premium digital products, add them to a shopping cart, manage selected items, and proceed to checkout. The project is designed based on a Figma UI and provides a clean, user-friendly shopping experience.
-
-## 🛠️ Technologies Used
-- React.js
-- JavaScript (ES6+)
-- Tailwind CSS
-- DaisyUI
+- React 19 and JavaScript
+- Vite 6
+- Tailwind CSS 4 and DaisyUI 5
 - React Toastify
-- HTML5
-- CSS3
+- JSON product catalogue (`public/Tools.json`)
 
-## ✨ Features
-- 🛒 **Interactive Shopping Cart** – Add products to the cart, remove individual items, view the total price, and clear the cart using the checkout button.
-- 🔄 **Product & Cart Toggle** – Easily switch between the Products and Cart sections with dynamic cart item counting.
-- 📱 **Responsive Modern Design** – Fully responsive layout built according to the provided Figma design for desktop, tablet, and mobile devices.
+## Getting started
+
+Requirements: Node.js 20 or newer and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite to use the storefront.
+
+## Demo sign-in
+
+Use any of the demo account emails listed in the login form. For example:
+
+- Email: `ava.morgan@digitools.demo`
+- Password: `DigiToolsDemo1!`
+
+All ten sample accounts use the same demo password. These accounts are for local demonstration only.
+
+## Useful commands
+
+```bash
+npm run dev      # Start the development server
+npm run lint     # Check the code with ESLint
+npm run build    # Create a production build in dist/
+npm run preview  # Preview the production build locally
+```
+
+## Deployment
+
+The project is configured for the repository path `/DigiTools-react/` on GitHub Pages. The workflow at `.github/workflows/deploy.yml` runs lint, builds the site, and deploys `dist/` to GitHub Pages when changes are pushed to `main` or when manually triggered.
+
+Once GitHub Pages is configured to publish with GitHub Actions, the site is available at:
+
+<https://wafaaah.github.io/DigiTools-react/>
+
+If you deploy under a different URL path, update `base` in `vite.config.js`.
+
+## Project layout
+
+```text
+DiGiTools-react/
+├── .github/workflows/      # GitHub Pages deployment workflow
+├── public/
+│   └── Tools.json          # Product catalogue
+└── src/
+    ├── Component/          # Storefront sections, product cards, cart, and controls
+    ├── Pages/              # Home and login pages
+    ├── context/            # Theme and language preferences
+    └── data/               # Demo accounts and English-to-Bangla translations
+```
+
+## Demo limitations
+
+Authentication uses an in-app sample account list; it is not a secure authentication service. Checkout only previews a bill: it does not save orders, connect to a payment provider, or charge a customer. Connect production authentication and payment services before accepting real users or payments.
