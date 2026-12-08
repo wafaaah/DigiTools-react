@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
 import NavBar from "../Component/NavBar";
 import Banner from "../Component/Banner";
 import RatingCard from "../Component/RatingCard";
@@ -12,58 +11,73 @@ import Footer from "../Component/Footer";
 import Tabs from "../Component/Tabs";
 import Cart from "../Component/Cart";
 
-const Home = () => {
+const Home = ({ user, onLogout, carts, setCarts }) => {
+    const [activeTab, setActiveTab] = useState(() =>
+        window.sessionStorage.getItem("digitools-active-tab") === "cart"
+            ? "cart"
+            : "products"
+    );
 
-    const [carts, setCarts] = useState([]);
-    const [activeTab, setActiveTab] = useState("products");
+    useEffect(() => {
+        window.sessionStorage.setItem("digitools-active-tab", activeTab);
+        if (activeTab === "products") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    }, [activeTab]);
+
+    const handleOrderComplete = () => {
+        window.sessionStorage.removeItem("digitools-preview-complete");
+        setCarts([]);
+        setActiveTab("products");
+    };
 
     return (
-        <div>
-
-            {/* Navbar */}
-            <NavBar carts={carts}></NavBar>
-
-            {/* Banner */}
-            <div className="px-36">
-                <Banner></Banner>
-            </div>
-
-            {/* Other Sections */}
-            <RatingCard></RatingCard>
-
-            <Premium></Premium>
-
-            {/* Tabs */}
-            <Tabs
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
+        <div className="min-h-screen bg-[#fbf8f4] text-[#3d3027]">
+            <NavBar
                 carts={carts}
-            ></Tabs>
+                user={user}
+                onLogout={onLogout}
+                onCartClick={() => setActiveTab("cart")}
+            />
 
-            {/* Products / Cart */}
-            {
-                activeTab === "products" ? (
-                    <PremiumCards
+            {activeTab === "products" ? (
+                <>
+                    <Banner />
+                    <RatingCard />
+                    <section id="products" className="scroll-mt-24">
+                        <Premium />
+                        <PremiumCards
+                            carts={carts}
+                            setCarts={setCarts}
+                            user={user}
+                        />
+                    </section>
+                    <section id="benefits" className="scroll-mt-24">
+                        <Start />
+                    </section>
+                    <section id="plans" className="scroll-mt-24">
+                        <Pricing />
+                    </section>
+                    <ExploreProduct user={user} />
+                </>
+            ) : (
+                <main className="mx-auto min-h-[65vh] max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+                    <Tabs
+                        activeTab={activeTab}
+                        setActiveTab={setActiveTab}
                         carts={carts}
-                        setCarts={setCarts}
-                    ></PremiumCards>
-                ) : (
+                    />
                     <Cart
                         carts={carts}
                         setCarts={setCarts}
-                    ></Cart>
-                )
-            }
+                        user={user}
+                        onContinueShopping={() => setActiveTab("products")}
+                        onCompleteOrder={handleOrderComplete}
+                    />
+                </main>
+            )}
 
-            {/* Remaining Sections */}
-            <Start></Start>
-
-            <Pricing></Pricing>
-
-            <ExploreProduct></ExploreProduct>
-
-            <Footer></Footer>
-
+            <Footer />
         </div>
     );
 };

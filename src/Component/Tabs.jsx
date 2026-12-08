@@ -1,29 +1,32 @@
-const Tabs = ({ activeTab, setActiveTab, carts }) => {
-  return (
-    <div className="flex justify-center mt-10">
+import useStorePreferences from "../context/useStorePreferences";
 
-      <div className="flex items-center bg-white border border-gray-200 rounded-full p-1 shadow-sm">
+const Tabs = ({ activeTab, setActiveTab, carts }) => {
+  const { t } = useStorePreferences();
+
+  return (
+    <div className="flex justify-center">
+      <div className="flex items-center rounded-full border border-[#e5d8ca] bg-white p-1 shadow-sm">
 
         <button
           onClick={() => setActiveTab("products")}
-          className={`px-8 py-3 rounded-full font-medium transition-all duration-300 ${
+          className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
             activeTab === "products"
-              ? "bg-gradient-to-r from-violet-700 to-fuchsia-500 text-white shadow-md"
-              : "bg-transparent text-gray-700"
+              ? "gradient-brand text-white shadow-sm"
+              : "text-[#74665a] hover:bg-[#f4ece3]"
           }`}
         >
-          Products
+          {t("Products")}
         </button>
 
         <button
           onClick={() => setActiveTab("cart")}
-          className={`px-8 py-3 rounded-full font-medium transition-all duration-300 ${
+          className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
             activeTab === "cart"
-              ? "bg-gradient-to-r from-violet-700 to-fuchsia-500 text-white shadow-md"
-              : "bg-transparent text-gray-700"
+              ? "gradient-brand text-white shadow-sm"
+              : "text-[#74665a] hover:bg-[#f4ece3]"
           }`}
         >
-          Cart ({carts.length})
+          {t("Cart")} ({carts.length})
         </button>
 
       </div>

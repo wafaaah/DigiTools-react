@@ -1,75 +1,56 @@
-import SocialLinks from '../asssets/SocialLinks.png'
+import SocialLinks from "../asssets/SocialLinks.png";
+import BrandLogo from "./BrandLogo";
+import useStorePreferences from "../context/useStorePreferences";
 
 const Footer = () => {
-    return (
-        <div className='bg-blue-950 p-30 gap-x-2'>
-            <div className=" grid grid-cols-6 space-y-4  ">
-            <div className="col-span-2">
-                <div className="text-3xl font-bold text-white ">DigiTools</div>
-                <p className="text-gray-400 mt-5">Premium digital tools for creators, <br />professionals, and businesses. Work smarter <br /> with our suite of powerful tools.</p>
-                
-            </div>
-            <div className="text-white ">
-                <div className="text-2xl ">Product</div>
-                <div className="text-gray-400 mt-5">
-                    <ul>
-                    <li>Features</li>
-                    <li>Pricing</li>
-                    <li>Templates</li>
-                    <li>Integration</li>
+  const { t } = useStorePreferences();
 
-                   </ul>
-                </div>
-              
-            </div>
-            <div className="text-white">
-                <div className="flex justify-between text-2xl">Company</div>
-                <div className="text-gray-400 mt-5">
-                    <ul>
-                    <li>About</li>
-                    <li>Blog</li>
-                    <li>Careers</li>
-                    <li>Press</li>
+  return (
+  <footer className="bg-[#3d3027] text-[#eadbcb]">
+    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:px-8">
+      <div>
+        <a href="#/" aria-label={t("DigiTools home")} className="inline-flex text-xl">
+          <BrandLogo inverse />
+        </a>
+        <p className="mt-4 max-w-sm text-sm leading-6 text-[#c8b7a5]">
+          {t("Thoughtful digital resources for creators, professionals, and small teams.")}
+        </p>
+        <img className="mt-5 h-8 w-auto" src={SocialLinks} alt={t("Social media links")} />
+      </div>
 
-                </ul>
-                </div>
-               
-            </div>
-            <div className="text-white ">
-                <div className="flex justify-between text-2xl">Resources</div>
-                <div className="text-gray-400 mt-5">
-                     <ul>
-                    <li>Documentation</li>
-                    <li>Help center</li>
-                    <li>Community</li>
-                    <li>Contest</li>
+      <div>
+        <h2 className="text-sm font-semibold text-white">{t("Explore")}</h2>
+        <ul className="mt-4 space-y-3 text-sm text-[#c8b7a5]">
+          <li><a className="transition hover:text-white" href="#products">{t("Shop all tools")}</a></li>
+          <li><a className="transition hover:text-white" href="#benefits">{t("How it works")}</a></li>
+          <li><a className="transition hover:text-white" href="#plans">{t("Plans")}</a></li>
+        </ul>
+      </div>
 
-                </ul>
-                </div>
-               
-            </div>
+      <div>
+        <h2 className="text-sm font-semibold text-white">{t("Your account")}</h2>
+        <ul className="mt-4 space-y-3 text-sm text-[#c8b7a5]">
+          <li><a className="transition hover:text-white" href="#/login">{t("Log in")}</a></li>
+          <li><a className="transition hover:text-white" href="#products">{t("Browse products")}</a></li>
+        </ul>
+      </div>
 
-            <div className=''>
-                <div className="text-2xl text-white">Social Links</div>
-                <div className='mt-5'>
-                    
-                    <img src={SocialLinks}/>
-                </div>
-            </div> 
-        </div>
-         <div className="flex w-full flex-col ">
-         
-         <div className="divider divider-neutral"></div>
-         <div className='flex justify-between '>
-            <div className="flex items-end text-gray-400">© 2026 Digitools. All rights reserved.</div>
-           <div className='flex justify-between items-end text-gray-400'>Privacy Policy           Terms of Service           Cookies</div>
-         </div>
-        </div>
-         
-     </div>
-        
-        
-    );
+      <div>
+        <h2 className="text-sm font-semibold text-white">{t("Need help?")}</h2>
+        <p className="mt-4 text-sm leading-6 text-[#c8b7a5]">
+          {t("This storefront is a demo. Account authentication and payment processing need a connected service.")}
+        </p>
+      </div>
+    </div>
+
+    <div className="border-t border-white/10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-[#b49f8b] sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <span>{t("© 2026 DigiTools. All rights reserved.")}</span>
+        <span>{t("Made for people who like their work to work better.")}</span>
+      </div>
+    </div>
+  </footer>
+  );
 };
 
 export default Footer;
